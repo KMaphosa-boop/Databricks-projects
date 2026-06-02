@@ -1,0 +1,485 @@
+{
+  "datasets": [
+    {
+      "name": "244ccde1",
+      "displayName": "Retail Sales Insights by Date and Product Category",
+      "queryLines": [
+        "SELECT\n",
+        "  COUNT(DISTINCT `Customer ID`) AS Unique_customers,\n",
+        "  Date,\n",
+        "  YEAR(Date) AS trans_year,\n",
+        "  MONTH(Date) AS trans_month,\n",
+        "  MONTHNAME(Date) AS trans_month_name,\n",
+        "  DAY(Date) AS trans_day,\n",
+        "  DAYNAME(Date) AS trans_day_name,\n",
+        "  SUM(`Total Amount`) AS revenue,\n",
+        "  `Product Category`\n",
+        "FROM\n",
+        "  retail_sales_dataset_1\n",
+        "GROUP BY\n",
+        "  ALL"
+      ],
+      "catalog": "retail",
+      "schema": "sales"
+    },
+    {
+      "name": "8fb18def",
+      "displayName": "Retail Sales Customer Insights Summary",
+      "queryLines": [
+        "SELECT\n",
+        "  COUNT(DISTINCT `Customer ID`) AS Unique_customers,\n",
+        "  Date,\n",
+        "  YEAR(Date) AS trans_year,\n",
+        "  MONTH(Date) AS trans_month,\n",
+        "  MONTHNAME(Date) AS trans_month_name,\n",
+        "  DAY(Date) AS trans_day,\n",
+        "  DAYNAME(Date) AS trans_day_name,\n",
+        "  SUM(`Total Amount`) AS revenue,\n",
+        "  `Product Category`\n",
+        "FROM\n",
+        "  retail_sales_dataset_1\n",
+        "GROUP BY\n",
+        "  ALL"
+      ],
+      "catalog": "retail",
+      "schema": "sales"
+    }
+  ],
+  "pages": [
+    {
+      "name": "335b9aa1",
+      "displayName": "Untitled Page",
+      "layout": [
+        {
+          "widget": {
+            "name": "e8c367f1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "244ccde1",
+                  "fields": [
+                    {
+                      "name": "Product Category",
+                      "expression": "`Product Category`"
+                    },
+                    {
+                      "name": "trans_day_name",
+                      "expression": "`trans_day_name`"
+                    },
+                    {
+                      "name": "sum(revenue)",
+                      "expression": "SUM(`revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "description": "The visualization below shows the number of transactional days and product revenue for 7 days,providing\ninsights into retail sales performance. ",
+                "title": "WEEK"
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "trans_day_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(revenue)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Product Category",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Beauty",
+                        "color": "#FCA4A1"
+                      },
+                      {
+                        "value": "Clothing",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 6
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "88dce833",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "244ccde1",
+                  "fields": [
+                    {
+                      "name": "Product Category",
+                      "expression": "`Product Category`"
+                    },
+                    {
+                      "name": "trans_day",
+                      "expression": "`trans_day`"
+                    },
+                    {
+                      "name": "sum(revenue)",
+                      "expression": "SUM(`revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "description": "The visualization below represents monthly transaction days and product revenue ,enabling an assessment\nof retail sales performance and trends.",
+                "title": "DAY"
+              },
+              "mark": {
+                "layout": "layer"
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "trans_day",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(revenue)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Product Category",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Beauty",
+                        "color": "#FCA4A1"
+                      },
+                      {
+                        "value": "Clothing",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 6
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "402f4b23",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "244ccde1",
+                  "fields": [
+                    {
+                      "name": "sum(revenue)",
+                      "expression": "SUM(`revenue`)"
+                    },
+                    {
+                      "name": "Product Category",
+                      "expression": "`Product Category`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "mark": {
+                "layout": "stack"
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "REVENUE CONTRIBUTION BY CATEGORY",
+                "showDescription": true,
+                "description": "The donut chart shows each product category's contribution to total revenue "
+              },
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(revenue)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Product Category",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Beauty",
+                        "color": "#FCA4A1"
+                      },
+                      {
+                        "value": "Clothing",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 6
+                        }
+                      },
+                      {
+                        "value": "Electronics",
+                        "color": "#00A972"
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "b6728ec5",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8fb18def",
+                  "fields": [
+                    {
+                      "name": "Product Category",
+                      "expression": "`Product Category`"
+                    },
+                    {
+                      "name": "trans_month_name",
+                      "expression": "`trans_month_name`"
+                    },
+                    {
+                      "name": "count(Date)",
+                      "expression": "COUNT(`Date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "MONTH",
+                "description": "The visualization shows the number of transactions recorded for each month for each product category."
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "trans_month_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "count(Date)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Product Category",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Electronics",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "Clothing",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 6
+                        }
+                      },
+                      {
+                        "value": "Beauty",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 8
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "35046216",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# REVENUE ANALYSIS"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "e77eff0e",
+            "queries": [
+              {
+                "name": "dashboards/01f15ea2d4de14068ae7624815725e10/datasets/525ed1038ef648b7b56d59cdf12afda4_revenue",
+                "query": {
+                  "datasetName": "244ccde1",
+                  "fields": [
+                    {
+                      "name": "revenue",
+                      "expression": "`revenue`"
+                    },
+                    {
+                      "name": "revenue_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "revenue",
+                    "queryName": "dashboards/01f15ea2d4de14068ae7624815725e10/datasets/525ed1038ef648b7b56d59cdf12afda4_revenue"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 1,
+            "width": 4,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "d5751ae2",
+      "displayName": "Untitled page",
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#FAFAFB",
+        "dark": "#1F272D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "fontColor": {
+        "light": "#11171C",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#8ACAFF"
+      },
+      "visualizationColors": [
+        "#077A9D",
+        "#FFAB00",
+        "#00A972",
+        "#FF3621",
+        "#8BCAE7",
+        "#AB4057",
+        "#99DDB4",
+        "#FCA4A1",
+        "#919191",
+        "#BF7080"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    },
+    "applyModeEnabled": false
+  }
+}
